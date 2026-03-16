@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Счетоводни Шаблони — Колекция</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg: #0a0a0f;
+            --bg-card: #12121a;
+            --text: #e8e8ed;
+            --text-dim: #6b6b7b;
+            --accent-1: #00ff88;
+            --accent-2: #d4af37;
+            --accent-3: #667eea;
+            --accent-4: #c75b39;
+            --accent-5: #7c3aed;
+            --border: rgba(255,255,255,0.06);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Animated grain overlay */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(20px);
+            background: rgba(10,10,15,0.7);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-logo span { color: var(--accent-3); }
+
+        .nav-count {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 8rem 2rem 4rem;
+            position: relative;
+        }
+
+        .hero-label {
+            font-size: 0.7rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.5rem, 7vw, 6rem);
+            font-weight: 700;
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.5rem;
+            max-width: 800px;
+        }
+
+        .hero h1 .gradient-text {
+            background: linear-gradient(135deg, var(--accent-3), var(--accent-5), var(--accent-4));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-dim);
+            max-width: 500px;
+            line-height: 1.7;
+            margin-bottom: 3rem;
+        }
+
+        .scroll-hint {
+            position: absolute;
+            bottom: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-dim);
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .scroll-hint .line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--accent-3), transparent);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(8px); }
+        }
+
+        /* Color dots */
+        .color-dots {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 3rem;
+        }
+
+        .color-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        /* Gallery */
+        .gallery {
+            padding: 4rem 2rem 8rem;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .gallery-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 4rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .gallery-header h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+        }
+
+        .gallery-header span {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+        }
+
+        /* Template Cards */
+        .template-card {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-bottom: 6rem;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .template-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (min-width: 768px) {
+            .template-card {
+                grid-template-columns: 1fr 1fr;
+                gap: 3rem;
+                align-items: center;
+            }
+
+            .template-card:nth-child(even) .card-preview { order: -1; }
+        }
+
+        .card-info {
+            padding: 1rem 0;
+        }
+
+        .card-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .card-number::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .card-info h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-style {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+        }
+
+        .card-description {
+            font-size: 0.9rem;
+            line-height: 1.7;
+            color: var(--text-dim);
+            margin-bottom: 2rem;
+        }
+
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .card-tag {
+            font-size: 0.65rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 0.4rem 0.8rem;
+            border: 1px solid var(--border);
+            border-radius: 100px;
+            color: var(--text-dim);
+        }
+
+        .card-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text);
+            text-decoration: none;
+            padding: 0.8rem 1.8rem;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 4px;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-link::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .card-link:hover {
+            border-color: transparent;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .card-link:hover::before { opacity: 1; }
+
+        .card-link span { position: relative; z-index: 1; }
+        .card-link svg { position: relative; z-index: 1; transition: transform 0.3s; }
+        .card-link:hover svg { transform: translateX(4px); }
+
+        /* Accent-specific link colors */
+        .template-card[data-accent="1"] .card-number { color: var(--accent-1); }
+        .template-card[data-accent="1"] .card-link::before { background: var(--accent-1); }
+        .template-card[data-accent="1"] .card-link:hover { color: #000; }
+
+        .template-card[data-accent="2"] .card-number { color: var(--accent-2); }
+        .template-card[data-accent="2"] .card-link::before { background: var(--accent-2); }
+        .template-card[data-accent="2"] .card-link:hover { color: #000; }
+
+        .template-card[data-accent="3"] .card-number { color: var(--accent-3); }
+        .template-card[data-accent="3"] .card-link::before { background: linear-gradient(135deg, var(--accent-3), #764ba2); }
+
+        .template-card[data-accent="4"] .card-number { color: var(--accent-4); }
+        .template-card[data-accent="4"] .card-link::before { background: var(--accent-4); }
+
+        .template-card[data-accent="5"] .card-number { color: var(--accent-5); }
+        .template-card[data-accent="5"] .card-link::before { background: var(--accent-5); }
+
+        /* Preview mockup */
+        .card-preview {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                        box-shadow 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .card-preview:hover {
+            transform: scale(1.02) translateY(-4px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+        }
+
+        .card-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .card-preview:hover img {
+            transform: scale(1.05);
+        }
+
+        .preview-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .card-preview:hover .preview-overlay { opacity: 1; }
+
+        .preview-overlay span {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: #fff;
+            padding: 0.7rem 1.5rem;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 4px;
+            backdrop-filter: blur(10px);
+            background: rgba(0,0,0,0.3);
+        }
+
+        /* Color swatch on preview */
+        .preview-colors {
+            position: absolute;
+            bottom: 1rem;
+            left: 1rem;
+            display: flex;
+            gap: 0.4rem;
+            z-index: 2;
+        }
+
+        .preview-swatch {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            color: var(--text-dim);
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+        }
+
+        /* Ambient background elements */
+        .ambient {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.08;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .ambient-1 {
+            width: 600px;
+            height: 600px;
+            background: var(--accent-3);
+            top: -200px;
+            right: -200px;
+        }
+
+        .ambient-2 {
+            width: 500px;
+            height: 500px;
+            background: var(--accent-5);
+            bottom: -200px;
+            left: -200px;
+        }
+
+        .ambient-3 {
+            width: 400px;
+            height: 400px;
+            background: var(--accent-4);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+    </style>
+</head>
+<body>
+    <div class="ambient ambient-1"></div>
+    <div class="ambient ambient-2"></div>
+    <div class="ambient ambient-3"></div>
+
+    <nav>
+        <div class="nav-logo">шаблони<span>.</span>бг</div>
+        <div class="nav-count">5 шаблона</div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-label">Колекция 2026</div>
+        <h1>Счетоводни <span class="gradient-text">шаблони</span> за българския бизнес</h1>
+        <p>Пет уникални дизайна, всеки с различен характер — от бруталистичен минимализъм до арт деко лукс.</p>
+        <div class="color-dots">
+            <div class="color-dot" style="background: var(--accent-1);"></div>
+            <div class="color-dot" style="background: var(--accent-2);"></div>
+            <div class="color-dot" style="background: var(--accent-3);"></div>
+            <div class="color-dot" style="background: var(--accent-4);"></div>
+            <div class="color-dot" style="background: var(--accent-5);"></div>
+        </div>
+        <div class="scroll-hint">
+            <span>Разгледай</span>
+            <div class="line"></div>
+        </div>
+    </section>
+
+    <section class="gallery">
+        <div class="gallery-header">
+            <h2>Всички шаблони</h2>
+            <span>Натисни за преглед</span>
+        </div>
+
+        <!-- Template 1: Precision -->
+        <div class="template-card" data-accent="1">
+            <div class="card-info">
+                <div class="card-number">01 — Прецизност</div>
+                <h3>Бруталистичен минимализъм</h3>
+                <div class="card-style">Space Mono · Inter Tight · #00ff88</div>
+                <p class="card-description">Суров и дръзък дизайн с видими решетъчни линии, неонов зелен акцент и масивна типография. Числата са изкуство. Асиметричен, нестандартен, запомнящ се.</p>
+                <div class="card-tags">
+                    <span class="card-tag">Бруталистичен</span>
+                    <span class="card-tag">Монохромен</span>
+                    <span class="card-tag">Неон</span>
+                    <span class="card-tag">Асиметричен</span>
+                </div>
+                <a href="template-1-precision.html" class="card-link">
+                    <span>Отвори шаблона</span>
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+                </a>
+            </div>
+            <a href="template-1-precision.html" class="card-preview">
+                <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&q=80" alt="Прецизност — бруталистичен счетоводен шаблон" loading="lazy">
+                <div class="preview-overlay"><span>Преглед</span></div>
+                <div class="preview-colors">
+                    <div class="preview-swatch" style="background:#000;"></div>
+                    <div class="preview-swatch" style="background:#fff;"></div>
+                    <div class="preview-swatch" style="background:#00ff88;"></div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Template 2: Trust -->
+        <div class="template-card" data-accent="2">
+            <div class="card-info">
+                <div class="card-number">02 — Доверие</div>
+                <h3>Арт Деко лукс</h3>
+                <div class="card-style">Bodoni Moda · Raleway · #d4af37</div>
+                <p class="card-description">Елегантен дизайн вдъхновен от златната ера на Арт Деко. Дълбоко бордо, шампанско злато и слонова кост. Геометрични рамки, ветрилообразни мотиви и орнаментални разделители.</p>
+                <div class="card-tags">
+                    <span class="card-tag">Арт Деко</span>
+                    <span class="card-tag">Луксозен</span>
+                    <span class="card-tag">Злато</span>
+                    <span class="card-tag">Елегантен</span>
+                </div>
+                <a href="template-2-trust.html" class="card-link">
+                    <span>Отвори шаблона</span>
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+                </a>
+            </div>
+            <a href="template-2-trust.html" class="card-preview">
+                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&q=80" alt="Доверие — арт деко счетоводен шаблон" loading="lazy">
+                <div class="preview-overlay"><span>Преглед</span></div>
+                <div class="preview-colors">
+                    <div class="preview-swatch" style="background:#4a0e2b;"></div>
+                    <div class="preview-swatch" style="background:#d4af37;"></div>
+                    <div class="preview-swatch" style="background:#fffff0;"></div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Template 3: Modern Edge -->
+        <div class="template-card" data-accent="3">
+            <div class="card-info">
+                <div class="card-number">03 — Модерен Ръб</div>
+                <h3>Гласморфизъм и градиенти</h3>
+                <div class="card-style">Urbanist · Plus Jakarta Sans · #667eea→#764ba2</div>
+                <p class="card-description">Модерен дизайн с ефект на матирано стъкло върху живописни градиентни фонове. Полупрозрачни панели, размазани фонове и плаващи елементи създават усещане за дълбочина.</p>
+                <div class="card-tags">
+                    <span class="card-tag">Гласморфизъм</span>
+                    <span class="card-tag">Градиенти</span>
+                    <span class="card-tag">Размазване</span>
+                    <span class="card-tag">Модерен</span>
+                </div>
+                <a href="template-3-modern-edge.html" class="card-link">
+                    <span>Отвори шаблона</span>
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+                </a>
+            </div>
+            <a href="template-3-modern-edge.html" class="card-preview">
+                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80" alt="Модерен Ръб — гласморфизъм счетоводен шаблон" loading="lazy">
+                <div class="preview-overlay"><span>Преглед</span></div>
+                <div class="preview-colors">
+                    <div class="preview-swatch" style="background:#667eea;"></div>
+                    <div class="preview-swatch" style="background:#764ba2;"></div>
+                    <div class="preview-swatch" style="background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.3);"></div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Template 4: Warmth -->
+        <div class="template-card" data-accent="4">
+            <div class="card-info">
+                <div class="card-number">04 — Топлина</div>
+                <h3>Дзен минимализъм</h3>
+                <div class="card-style">Noto Serif Display · Noto Sans · #c75b39</div>
+                <p class="card-description">Вдъхновен от японската естетика — щедро бяло пространство, тънки линии и природни нюанси. Цвят теракота като деликатен акцент. Спокойствие и баланс във всеки детайл.</p>
+                <div class="card-tags">
+                    <span class="card-tag">Дзен</span>
+                    <span class="card-tag">Минимален</span>
+                    <span class="card-tag">Топъл</span>
+                    <span class="card-tag">Органичен</span>
+                </div>
+                <a href="template-4-warmth.html" class="card-link">
+                    <span>Отвори шаблона</span>
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+                </a>
+            </div>
+            <a href="template-4-warmth.html" class="card-preview">
+                <img src="https://images.unsplash.com/photo-1497215842964-222b430dc094?w=800&q=80" alt="Топлина — дзен минималистичен счетоводен шаблон" loading="lazy">
+                <div class="preview-overlay"><span>Преглед</span></div>
+                <div class="preview-colors">
+                    <div class="preview-swatch" style="background:#f5f0eb;"></div>
+                    <div class="preview-swatch" style="background:#2d2d2d;"></div>
+                    <div class="preview-swatch" style="background:#c75b39;"></div>
+                </div>
+            </a>
+        </div>
+
+        <!-- Template 5: Corporate -->
+        <div class="template-card" data-accent="5">
+            <div class="card-info">
+                <div class="card-number">05 — Корпоративен</div>
+                <h3>Редакционен магазин стил</h3>
+                <div class="card-style">Space Grotesk · Inter · #7c3aed</div>
+                <p class="card-description">Смел и уверен дизайн в стил списание. Едра типография, цитати с акцент, колонна структура и единствен поп цвят — електрическо виолетово. Професионален до мозъка на костите.</p>
+                <div class="card-tags">
+                    <span class="card-tag">Редакционен</span>
+                    <span class="card-tag">Магазинен</span>
+                    <span class="card-tag">Смел</span>
+                    <span class="card-tag">Виолетов</span>
+                </div>
+                <a href="template-5-corporate.html" class="card-link">
+                    <span>Отвори шаблона</span>
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+                </a>
+            </div>
+            <a href="template-5-corporate.html" class="card-preview">
+                <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=800&q=80" alt="Корпоративен — редакционен счетоводен шаблон" loading="lazy">
+                <div class="preview-overlay"><span>Преглед</span></div>
+                <div class="preview-colors">
+                    <div class="preview-swatch" style="background:#ffffff;border:1px solid rgba(255,255,255,0.2);"></div>
+                    <div class="preview-swatch" style="background:#0a0a0a;"></div>
+                    <div class="preview-swatch" style="background:#7c3aed;"></div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <p>Счетоводни шаблони — Колекция 2026 · Всички права запазени</p>
+    </footer>
+
+    <script>
+        // IntersectionObserver for scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        document.querySelectorAll('.template-card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // Parallax ambient blobs on scroll
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            const ambients = document.querySelectorAll('.ambient');
+            ambients[0].style.transform = `translate(0, ${scrollY * 0.1}px)`;
+            ambients[1].style.transform = `translate(0, ${scrollY * -0.08}px)`;
+            ambients[2].style.transform = `translate(-50%, calc(-50% + ${scrollY * 0.05}px))`;
+        }, { passive: true });
+    </script>
+</body>
+</html>

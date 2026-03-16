@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корпоративен — Счетоводна кантора</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --white: #ffffff;
+            --black: #0a0a0a;
+            --violet: #7c3aed;
+            --violet-light: rgba(124, 58, 237, 0.1);
+            --gray: #6b7280;
+            --gray-light: #f3f4f6;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--white);
+            color: var(--black);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Space Grotesk', sans-serif;
+            line-height: 1.1;
+            font-weight: 700;
+        }
+
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.25rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(10,10,10,0.06);
+            transition: background 0.3s;
+        }
+
+        .nav-logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+        }
+
+        .nav-logo span {
+            color: var(--violet);
+        }
+
+        .nav-links {
+            display: none;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            font-size: 0.875rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--violet);
+        }
+
+        .nav-cta {
+            display: none;
+            padding: 0.6rem 1.5rem;
+            background: var(--black);
+            color: var(--white);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .nav-cta:hover {
+            background: var(--violet);
+        }
+
+        @media (min-width: 900px) {
+            .nav-links {
+                display: flex;
+            }
+            .nav-cta {
+                display: inline-block;
+            }
+        }
+
+        /* ── SECTION NUMBERING ── */
+        .section-num {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(0.85rem, 1.2vw, 1rem);
+            font-weight: 600;
+            color: var(--violet);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .section-label {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gray);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        /* ── DIVIDERS ── */
+        .divider {
+            width: 100%;
+            height: 1px;
+            background: var(--black);
+            opacity: 0.12;
+        }
+
+        .divider-thick {
+            width: 60px;
+            height: 4px;
+            background: var(--violet);
+        }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 100vh;
+            padding: 8rem 1.5rem 4rem;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .hero-text {
+            max-width: 700px;
+        }
+
+        .hero-overline {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--violet);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 7rem);
+            letter-spacing: -0.04em;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 .violet-underline {
+            text-decoration: none;
+            background-image: linear-gradient(var(--violet), var(--violet));
+            background-size: 100% 6px;
+            background-repeat: no-repeat;
+            background-position: 0 88%;
+            padding-bottom: 4px;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+            color: var(--gray);
+            max-width: 520px;
+            line-height: 1.7;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--black);
+            color: var(--white);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: var(--violet);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: transparent;
+            color: var(--black);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border: 2px solid var(--black);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        .hero-image {
+            position: relative;
+            height: 50vh;
+            min-height: 300px;
+            overflow: hidden;
+        }
+
+        .hero-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 30%;
+            background: linear-gradient(transparent, rgba(255,255,255,0.6));
+        }
+
+        .hero-image-badge {
+            position: absolute;
+            bottom: 2rem;
+            left: 2rem;
+            background: var(--violet);
+            color: var(--white);
+            padding: 0.75rem 1.5rem;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            z-index: 2;
+        }
+
+        @media (min-width: 900px) {
+            .hero {
+                grid-template-columns: 1fr 1fr;
+                padding: 0 4rem;
+                gap: 4rem;
+            }
+            .hero-image {
+                height: 100vh;
+                min-height: 600px;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .hero {
+                padding: 0 6rem;
+            }
+        }
+
+        /* ── ABOUT ── */
+        .about {
+            padding: 6rem 1.5rem;
+        }
+
+        .about-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 2rem;
+            margin-bottom: 4rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(10,10,10,0.1);
+        }
+
+        .about-title {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            letter-spacing: -0.03em;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+
+        .about-image {
+            height: 400px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .about-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .pull-quote {
+            position: relative;
+            padding: 2rem 0;
+            border-top: 3px solid var(--violet);
+            border-bottom: 1px solid rgba(10,10,10,0.1);
+        }
+
+        .pull-quote::before {
+            content: '\201E';
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 6rem;
+            color: var(--violet);
+            opacity: 0.3;
+            position: absolute;
+            top: -1rem;
+            left: -0.5rem;
+            line-height: 1;
+        }
+
+        .pull-quote p {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.4rem, 2.5vw, 2rem);
+            font-weight: 600;
+            line-height: 1.4;
+            letter-spacing: -0.02em;
+        }
+
+        .pull-quote cite {
+            display: block;
+            font-style: normal;
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-top: 1rem;
+        }
+
+        .about-text {
+            font-size: 1.05rem;
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        @media (min-width: 900px) {
+            .about {
+                padding: 8rem 4rem;
+            }
+            .about-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 4rem;
+            }
+            .about-image {
+                height: auto;
+                min-height: 500px;
+            }
+        }
+
+        /* ── SERVICES ── */
+        .services {
+            padding: 6rem 1.5rem;
+            background: var(--gray-light);
+        }
+
+        .services-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .services-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 2rem;
+            margin-bottom: 4rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(10,10,10,0.1);
+        }
+
+        .services-title {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            letter-spacing: -0.03em;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .service-card {
+            background: var(--white);
+            display: grid;
+            grid-template-columns: 1fr;
+            overflow: hidden;
+            transition: transform 0.4s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .service-card-image {
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .service-card-image img {
+            transition: transform 0.6s ease;
+        }
+
+        .service-card:hover .service-card-image img {
+            transform: scale(1.05);
+        }
+
+        .service-card-body {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .service-card-num {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--violet);
+            letter-spacing: 0.1em;
+        }
+
+        .service-card h3 {
+            font-size: 1.35rem;
+            letter-spacing: -0.02em;
+        }
+
+        .service-card p {
+            font-size: 0.95rem;
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        .service-card-link {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--violet);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-top: auto;
+            transition: gap 0.3s;
+        }
+
+        .service-card:hover .service-card-link {
+            gap: 0.8rem;
+        }
+
+        @media (min-width: 600px) {
+            .services-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (min-width: 900px) {
+            .services {
+                padding: 8rem 4rem;
+            }
+            .services-grid {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+            .service-card:nth-child(1) {
+                grid-column: span 2;
+            }
+            .service-card:nth-child(1) {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+            }
+            .service-card:nth-child(1) .service-card-image {
+                height: 100%;
+                min-height: 300px;
+            }
+        }
+
+        /* ── FULL WIDTH IMAGE BREAK ── */
+        .image-break {
+            width: 100%;
+            height: 50vh;
+            min-height: 300px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .image-break-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(10,10,10,0.5);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .image-break-overlay p {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            font-weight: 600;
+            color: var(--white);
+            max-width: 600px;
+            line-height: 1.4;
+        }
+
+        /* ── STATS ── */
+        .stats {
+            padding: 6rem 1.5rem;
+        }
+
+        .stats-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stats-header {
+            margin-bottom: 4rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(10,10,10,0.1);
+        }
+
+        .stats-title {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            letter-spacing: -0.03em;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .stat-item {
+            padding: 2rem 0;
+            border-top: 3px solid var(--black);
+        }
+
+        .stat-item:nth-child(odd) {
+            border-top-color: var(--violet);
+        }
+
+        .stat-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(3rem, 6vw, 5.5rem);
+            font-weight: 700;
+            letter-spacing: -0.04em;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-item:nth-child(odd) .stat-number {
+            color: var(--violet);
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            color: var(--gray);
+            line-height: 1.5;
+        }
+
+        .stats-image-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .stats-image-row .stats-img {
+            height: 250px;
+            overflow: hidden;
+        }
+
+        @media (min-width: 600px) {
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            .stats-image-row {
+                grid-template-columns: 1fr 1fr;
+            }
+            .stats-image-row .stats-img {
+                height: 300px;
+            }
+        }
+
+        @media (min-width: 900px) {
+            .stats {
+                padding: 8rem 4rem;
+            }
+        }
+
+        /* ── TEAM ── */
+        .team {
+            padding: 6rem 1.5rem;
+            background: var(--gray-light);
+        }
+
+        .team-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .team-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 2rem;
+            margin-bottom: 4rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(10,10,10,0.1);
+        }
+
+        .team-title {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            letter-spacing: -0.03em;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .team-card {
+            position: relative;
+            overflow: hidden;
+            height: 400px;
+            background: var(--black);
+        }
+
+        .team-card img {
+            transition: transform 0.6s ease, opacity 0.4s;
+            opacity: 0.85;
+        }
+
+        .team-card:hover img {
+            transform: scale(1.05);
+            opacity: 0.6;
+        }
+
+        .team-card-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2rem;
+            background: linear-gradient(transparent, rgba(10,10,10,0.85));
+            color: var(--white);
+            transform: translateY(20px);
+            transition: transform 0.4s ease;
+        }
+
+        .team-card:hover .team-card-info {
+            transform: translateY(0);
+        }
+
+        .team-card-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .team-card-info p {
+            font-size: 0.85rem;
+            opacity: 0.8;
+        }
+
+        .team-card-info .team-violet-line {
+            width: 40px;
+            height: 3px;
+            background: var(--violet);
+            margin-top: 0.75rem;
+        }
+
+        @media (min-width: 600px) {
+            .team-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (min-width: 900px) {
+            .team {
+                padding: 8rem 4rem;
+            }
+            .team-grid {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+            .team-card:first-child {
+                grid-row: span 2;
+                height: auto;
+                min-height: 500px;
+            }
+        }
+
+        /* ── CONTACT ── */
+        .contact {
+            padding: 6rem 1.5rem;
+        }
+
+        .contact-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-header {
+            margin-bottom: 4rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(10,10,10,0.1);
+        }
+
+        .contact-title {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            letter-spacing: -0.03em;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
+        .contact-item {
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(10,10,10,0.1);
+        }
+
+        .contact-item-label {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gray);
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-item-value {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .contact-item-value a {
+            transition: color 0.3s;
+        }
+
+        .contact-item-value a:hover {
+            color: var(--violet);
+        }
+
+        .contact-image {
+            height: 400px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .contact-image::after {
+            content: '';
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+            right: -1rem;
+            bottom: -1rem;
+            border: 3px solid var(--violet);
+            z-index: -1;
+        }
+
+        @media (min-width: 900px) {
+            .contact {
+                padding: 8rem 4rem;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 6rem;
+            }
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            padding: 3rem 1.5rem;
+            border-top: 1px solid rgba(10,10,10,0.1);
+        }
+
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .footer-logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .footer-logo span {
+            color: var(--violet);
+        }
+
+        .footer-copy {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        @media (min-width: 900px) {
+            footer {
+                padding: 3rem 4rem;
+            }
+        }
+
+        /* ── SCROLL ANIMATIONS ── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-clip {
+            clip-path: inset(100% 0 0 0);
+            transition: clip-path 1s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        .reveal-clip.visible {
+            clip-path: inset(0 0 0 0);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-60px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(60px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.9);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal-scale.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .stagger > * {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .stagger.visible > * {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .stagger.visible > *:nth-child(1) { transition-delay: 0s; }
+        .stagger.visible > *:nth-child(2) { transition-delay: 0.1s; }
+        .stagger.visible > *:nth-child(3) { transition-delay: 0.2s; }
+        .stagger.visible > *:nth-child(4) { transition-delay: 0.3s; }
+        .stagger.visible > *:nth-child(5) { transition-delay: 0.4s; }
+        .stagger.visible > *:nth-child(6) { transition-delay: 0.5s; }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-logo">Корпоративен<span>.</span></div>
+        <ul class="nav-links">
+            <li><a href="#about">За нас</a></li>
+            <li><a href="#services">Услуги</a></li>
+            <li><a href="#stats">Цифри</a></li>
+            <li><a href="#team">Екип</a></li>
+            <li><a href="#contact">Контакти</a></li>
+        </ul>
+        <a href="tel:+35927654321" class="nav-cta">+359 2 765 4321</a>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-text">
+            <div class="hero-overline reveal">Счетоводна кантора — София</div>
+            <h1 class="reveal">Вашият <span class="violet-underline">корпоративен</span> финансов партньор</h1>
+            <p class="hero-subtitle reveal">Стратегическо счетоводство и данъчно планиране за амбициозни компании, които искат повече от числа.</p>
+            <div class="hero-cta-row reveal">
+                <a href="#contact" class="btn-primary">Свържете се с нас</a>
+                <a href="#services" class="btn-outline">Нашите услуги</a>
+            </div>
+        </div>
+        <div class="hero-image reveal-clip">
+            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&q=80" alt="Корпоративна сграда">
+            <div class="hero-image-badge">От 2005 година</div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+        <div class="about-inner">
+            <div class="about-header">
+                <div>
+                    <span class="section-num reveal">01 — За нас</span>
+                    <h2 class="about-title reveal">Повече от<br>счетоводство</h2>
+                </div>
+                <p class="about-text reveal" style="max-width: 400px;">Създаваме финансова яснота за компании, които мислят мащабно и действат решително.</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-image reveal-clip">
+                    <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=800&q=80" alt="Нашият екип">
+                </div>
+                <div class="about-content">
+                    <div class="pull-quote reveal-left">
+                        <p>Вярваме, че зад всяка успешна компания стои ясна финансова стратегия и надежден счетоводен партньор.</p>
+                        <cite>— Екипът на Корпоративен</cite>
+                    </div>
+                    <p class="about-text reveal">С повече от 18 години опит в корпоративното счетоводство, ние обслужваме над 350 компании в България. Нашият екип от сертифицирани специалисти предоставя пълен спектър от финансови услуги — от ежедневно счетоводно обслужване до стратегическо данъчно планиране и финансов анализ.</p>
+                    <p class="about-text reveal">Работим с компании от всички сектори — технологии, производство, търговия, услуги — и адаптираме подхода си към спецификата на всеки бизнес.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services" id="services">
+        <div class="services-inner">
+            <div class="services-header">
+                <div>
+                    <span class="section-num reveal">02 — Услуги</span>
+                    <h2 class="services-title reveal">Какво<br>предлагаме</h2>
+                </div>
+                <p class="about-text reveal" style="max-width: 400px;">Цялостни финансови решения за вашия бизнес, изградени с прецизност и стратегическо мислене.</p>
+            </div>
+            <div class="services-grid stagger">
+                <div class="service-card">
+                    <div class="service-card-image">
+                        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&q=80" alt="Корпоративно счетоводство">
+                    </div>
+                    <div class="service-card-body">
+                        <span class="service-card-num">01</span>
+                        <h3>Корпоративно счетоводство</h3>
+                        <p>Пълно счетоводно обслужване за средни и големи предприятия. Водене на счетоводна отчетност, изготвяне на финансови отчети и съответствие с нормативните изисквания.</p>
+                        <span class="service-card-link">Научете повече &rarr;</span>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-card-image">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80" alt="Данъчно планиране">
+                    </div>
+                    <div class="service-card-body">
+                        <span class="service-card-num">02</span>
+                        <h3>Данъчно планиране</h3>
+                        <p>Стратегическа данъчна оптимизация и планиране за минимизиране на данъчната тежест в рамките на закона.</p>
+                        <span class="service-card-link">Научете повече &rarr;</span>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-card-image">
+                        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=800&q=80" alt="Одит">
+                    </div>
+                    <div class="service-card-body">
+                        <span class="service-card-num">03</span>
+                        <h3>Одит</h3>
+                        <p>Независим финансов одит и вътрешен контрол. Осигуряваме прозрачност и достоверност на финансовата информация.</p>
+                        <span class="service-card-link">Научете повече &rarr;</span>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-card-image">
+                        <img src="https://images.unsplash.com/photo-1664575602554-2087b04935a5?w=800&q=80" alt="ТРЗ и социално осигуряване">
+                    </div>
+                    <div class="service-card-body">
+                        <span class="service-card-num">04</span>
+                        <h3>ТРЗ и социално осигуряване</h3>
+                        <p>Администриране на работни заплати, осигуровки и трудовоправни отношения. Пълна грижа за персонала.</p>
+                        <span class="service-card-link">Научете повече &rarr;</span>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-card-image">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80" alt="Финансов анализ">
+                    </div>
+                    <div class="service-card-body">
+                        <span class="service-card-num">05</span>
+                        <h3>Финансов анализ</h3>
+                        <p>Задълбочен анализ на финансовото състояние, рентабилност и ликвидност. Данни, които движат решения.</p>
+                        <span class="service-card-link">Научете повече &rarr;</span>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-card-image">
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&q=80" alt="Бизнес стратегии">
+                    </div>
+                    <div class="service-card-body">
+                        <span class="service-card-num">06</span>
+                        <h3>Бизнес стратегии</h3>
+                        <p>Консултиране при бизнес решения, сливания, придобивания и преструктуриране. Вашият стратегически партньор.</p>
+                        <span class="service-card-link">Научете повече &rarr;</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- IMAGE BREAK -->
+    <div class="image-break reveal-scale">
+        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=800&q=80" alt="Модерен офис">
+        <div class="image-break-overlay">
+            <p>Изграждаме финансово бъдеще с прецизност и визия</p>
+        </div>
+    </div>
+
+    <!-- STATS -->
+    <section class="stats" id="stats">
+        <div class="stats-inner">
+            <div class="stats-header">
+                <span class="section-num reveal">03 — Цифри</span>
+                <h2 class="stats-title reveal">Резултатите<br>говорят</h2>
+            </div>
+            <div class="stats-grid stagger">
+                <div class="stat-item">
+                    <div class="stat-number">350+</div>
+                    <div class="stat-label">Корпоративни клиенти, които ни се доверяват</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">18</div>
+                    <div class="stat-label">Години опит в корпоративното счетоводство</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">42</div>
+                    <div class="stat-label">Сертифицирани специалисти в нашия екип</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">Клиентска удовлетвореност и задържане</div>
+                </div>
+            </div>
+            <div class="stats-image-row">
+                <div class="stats-img reveal-clip">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80" alt="Данни и анализ">
+                </div>
+                <div class="stats-img reveal-clip">
+                    <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&q=80" alt="Работен процес">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TEAM -->
+    <section class="team" id="team">
+        <div class="team-inner">
+            <div class="team-header">
+                <div>
+                    <span class="section-num reveal">04 — Екип</span>
+                    <h2 class="team-title reveal">Хората зад<br>числата</h2>
+                </div>
+                <p class="about-text reveal" style="max-width: 400px;">Професионалисти с доказан опит и страст към корпоративните финанси.</p>
+            </div>
+            <div class="team-grid stagger">
+                <div class="team-card">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=800&q=80" alt="Георги Димитров">
+                    <div class="team-card-info">
+                        <h3>Георги Димитров</h3>
+                        <p>Управляващ партньор</p>
+                        <div class="team-violet-line"></div>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=800&q=80" alt="Мария Иванова">
+                    <div class="team-card-info">
+                        <h3>Мария Иванова</h3>
+                        <p>Главен счетоводител</p>
+                        <div class="team-violet-line"></div>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <img src="https://images.unsplash.com/photo-1664575602554-2087b04935a5?w=800&q=80" alt="Елена Петрова">
+                    <div class="team-card-info">
+                        <h3>Елена Петрова</h3>
+                        <p>Данъчен консултант</p>
+                        <div class="team-violet-line"></div>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=800&q=80" alt="Екип Корпоративен">
+                    <div class="team-card-info">
+                        <h3>Нашият екип</h3>
+                        <p>42 специалисти</p>
+                        <div class="team-violet-line"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+        <div class="contact-inner">
+            <div class="contact-header">
+                <span class="section-num reveal">05 — Контакти</span>
+                <h2 class="contact-title reveal">Нека<br>поговорим</h2>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info reveal-left">
+                    <div class="contact-item">
+                        <div class="contact-item-label">Телефон</div>
+                        <div class="contact-item-value">
+                            <a href="tel:+35927654321">+359 2 765 4321</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-label">Имейл</div>
+                        <div class="contact-item-value">
+                            <a href="mailto:contact@korporativen.bg">contact@korporativen.bg</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-label">Адрес</div>
+                        <div class="contact-item-value">бул. Витоша 89, София</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-item-label">Работно време</div>
+                        <div class="contact-item-value">Пон — Пет: 09:00 — 18:00</div>
+                    </div>
+                </div>
+                <div class="contact-image reveal-right">
+                    <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=800&q=80" alt="Нашият офис">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-logo">Корпоративен<span>.</span></div>
+            <p class="footer-copy">&copy; 2026 Корпоративен. Всички права запазени.</p>
+        </div>
+    </footer>
+
+    <script>
+        // IntersectionObserver scroll animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const animatedElements = document.querySelectorAll(
+                '.reveal, .reveal-clip, .reveal-left, .reveal-right, .reveal-scale, .stagger'
+            );
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.15,
+                rootMargin: '0px 0px -50px 0px'
+            });
+
+            animatedElements.forEach(function(el) {
+                observer.observe(el);
+            });
+
+            // Smooth nav background on scroll
+            var nav = document.querySelector('nav');
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    nav.style.boxShadow = '0 2px 20px rgba(10,10,10,0.08)';
+                } else {
+                    nav.style.boxShadow = 'none';
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

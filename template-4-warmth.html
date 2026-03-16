@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Топлина — Счетоводни услуги</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500&family=Noto+Serif+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #f5f0eb;
+            --charcoal: #2d2d2d;
+            --terracotta: #c75b39;
+            --border: rgba(45, 45, 45, 0.12);
+            --border-strong: rgba(45, 45, 45, 0.25);
+            --text-light: rgba(45, 45, 45, 0.6);
+            --transition-slow: 0.8s cubic-bezier(0.25, 0.1, 0.25, 1);
+            --transition-slower: 1.2s cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Noto Sans', sans-serif;
+            font-weight: 300;
+            background-color: var(--bg);
+            color: var(--charcoal);
+            line-height: 1.85;
+            letter-spacing: 0.02em;
+            overflow-x: hidden;
+        }
+
+        /* Subtle diagonal line pattern overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background-image: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 40px,
+                rgba(45, 45, 45, 0.015) 40px,
+                rgba(45, 45, 45, 0.015) 41px
+            );
+        }
+
+        /* Scroll animation base states */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity var(--transition-slower), transform var(--transition-slower);
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fade-in-left {
+            opacity: 0;
+            transform: translateX(-40px);
+            transition: opacity var(--transition-slower), transform var(--transition-slower);
+        }
+
+        .fade-in-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .fade-in-right {
+            opacity: 0;
+            transform: translateX(40px);
+            transition: opacity var(--transition-slower), transform var(--transition-slower);
+        }
+
+        .fade-in-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .fade-only {
+            opacity: 0;
+            transition: opacity var(--transition-slower);
+        }
+
+        .fade-only.visible {
+            opacity: 1;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            font-family: 'Noto Serif Display', serif;
+            font-weight: 400;
+            letter-spacing: 0.04em;
+            line-height: 1.3;
+        }
+
+        h1 {
+            font-size: clamp(2.4rem, 6vw, 4.5rem);
+        }
+
+        h2 {
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            margin-bottom: 1em;
+        }
+
+        h3 {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            margin-bottom: 0.6em;
+        }
+
+        p {
+            max-width: 600px;
+        }
+
+        a {
+            color: var(--charcoal);
+            text-decoration: none;
+            transition: color var(--transition-slow);
+        }
+
+        a:hover {
+            color: var(--terracotta);
+        }
+
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Section divider */
+        .divider {
+            width: 60px;
+            height: 1px;
+            background: var(--border-strong);
+            margin: 0 auto;
+        }
+
+        .divider--left {
+            margin: 0;
+        }
+
+        .divider--terracotta {
+            background: var(--terracotta);
+            opacity: 0.6;
+        }
+
+        /* Section label */
+        .section-label {
+            font-family: 'Noto Sans', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+
+        /* Container */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===================== NAVIGATION ===================== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 100;
+            padding: 20px 0;
+            transition: background-color var(--transition-slow), padding var(--transition-slow);
+        }
+
+        nav.scrolled {
+            background-color: rgba(245, 240, 235, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-family: 'Noto Serif Display', serif;
+            font-size: 1.3rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+        }
+
+        .nav-links {
+            display: none;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            font-size: 0.78rem;
+            font-weight: 400;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--text-light);
+            transition: color var(--transition-slow);
+        }
+
+        .nav-links a:hover {
+            color: var(--charcoal);
+        }
+
+        .nav-toggle {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 8px;
+        }
+
+        .nav-toggle span {
+            display: block;
+            width: 22px;
+            height: 1px;
+            background: var(--charcoal);
+            transition: transform 0.4s ease, opacity 0.4s ease;
+        }
+
+        .nav-toggle.active span:nth-child(1) {
+            transform: translateY(6px) rotate(45deg);
+        }
+
+        .nav-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .nav-toggle.active span:nth-child(3) {
+            transform: translateY(-6px) rotate(-45deg);
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: var(--bg);
+            z-index: 99;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.6s ease;
+        }
+
+        .mobile-menu.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .mobile-menu ul {
+            list-style: none;
+            text-align: center;
+        }
+
+        .mobile-menu li {
+            margin-bottom: 2rem;
+        }
+
+        .mobile-menu a {
+            font-family: 'Noto Serif Display', serif;
+            font-size: 1.6rem;
+            letter-spacing: 0.06em;
+            color: var(--charcoal);
+        }
+
+        /* ===================== HERO ===================== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 140px 0 120px;
+            position: relative;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text {
+            order: 2;
+        }
+
+        .hero-text h1 {
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-text h1 .accent {
+            color: var(--terracotta);
+            font-style: italic;
+        }
+
+        .hero-text p {
+            font-size: 1.05rem;
+            color: var(--text-light);
+            margin-bottom: 2.5rem;
+            line-height: 2;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            padding: 16px 40px;
+            border: 1px solid var(--charcoal);
+            transition: background var(--transition-slow), color var(--transition-slow);
+        }
+
+        .hero-cta:hover {
+            background: var(--charcoal);
+            color: var(--bg);
+        }
+
+        .hero-image {
+            order: 1;
+            position: relative;
+        }
+
+        .hero-image-frame {
+            position: relative;
+            aspect-ratio: 4/3;
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        .hero-image-frame::after {
+            content: '';
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            right: -12px;
+            bottom: -12px;
+            border: 1px solid var(--border-strong);
+            z-index: -1;
+        }
+
+        /* Vertical decorative text */
+        .vertical-text {
+            display: none;
+            position: absolute;
+            writing-mode: vertical-rl;
+            font-size: 0.65rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--border-strong);
+            white-space: nowrap;
+        }
+
+        .hero .vertical-text {
+            right: -40px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        /* ===================== PHILOSOPHY ===================== */
+        .philosophy {
+            padding: 120px 0;
+            position: relative;
+        }
+
+        .philosophy::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 1px;
+            height: 80px;
+            background: linear-gradient(to bottom, transparent, var(--border-strong));
+        }
+
+        .philosophy-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .philosophy-text .lead {
+            font-family: 'Noto Serif Display', serif;
+            font-size: clamp(1.15rem, 2.5vw, 1.5rem);
+            line-height: 1.9;
+            color: var(--charcoal);
+            margin-bottom: 2rem;
+            max-width: 520px;
+        }
+
+        .philosophy-text p {
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .philosophy-image {
+            position: relative;
+        }
+
+        .philosophy-image-frame {
+            aspect-ratio: 3/4;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            max-width: 400px;
+        }
+
+        .philosophy-quote {
+            margin-top: 40px;
+            padding-left: 20px;
+            border-left: 1px solid var(--terracotta);
+        }
+
+        .philosophy-quote p {
+            font-family: 'Noto Serif Display', serif;
+            font-style: italic;
+            font-size: 1rem;
+            color: var(--charcoal);
+            opacity: 0.7;
+        }
+
+        /* ===================== SERVICES ===================== */
+        .services {
+            padding: 120px 0;
+            position: relative;
+        }
+
+        .services::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 24px;
+            right: 24px;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .services-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .services-header p {
+            margin: 0 auto;
+            color: var(--text-light);
+        }
+
+        .services-image-banner {
+            margin-bottom: 80px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            aspect-ratio: 21/9;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1px;
+            background: var(--border);
+        }
+
+        .service-card {
+            background: var(--bg);
+            padding: 40px 30px;
+            transition: background var(--transition-slow);
+        }
+
+        .service-card:hover {
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .service-number {
+            font-family: 'Noto Serif Display', serif;
+            font-size: 0.8rem;
+            color: var(--terracotta);
+            opacity: 0.7;
+            margin-bottom: 1.2rem;
+            display: block;
+        }
+
+        .service-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .service-card p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        /* ===================== APPROACH ===================== */
+        .approach {
+            padding: 120px 0;
+            position: relative;
+        }
+
+        .approach::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 24px;
+            right: 24px;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .approach-header {
+            margin-bottom: 80px;
+        }
+
+        .approach-header p {
+            color: var(--text-light);
+            max-width: 500px;
+        }
+
+        .approach-steps {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 80px;
+        }
+
+        .approach-step {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .approach-step-image {
+            aspect-ratio: 4/3;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .approach-step-number {
+            font-family: 'Noto Serif Display', serif;
+            font-size: 3rem;
+            color: var(--charcoal);
+            opacity: 0.08;
+            margin-bottom: 1rem;
+        }
+
+        .approach-step-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .approach-step-content p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* ===================== TEAM ===================== */
+        .team {
+            padding: 120px 0;
+            position: relative;
+        }
+
+        .team::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 24px;
+            right: 24px;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .team-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .team-header p {
+            margin: 0 auto;
+            color: var(--text-light);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 60px;
+        }
+
+        .team-member {
+            text-align: center;
+        }
+
+        .team-member-photo {
+            width: 200px;
+            height: 260px;
+            margin: 0 auto 24px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .team-member-photo::after {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            right: -8px;
+            bottom: -8px;
+            border: 1px solid var(--border-strong);
+            z-index: -1;
+        }
+
+        .team-member h3 {
+            font-size: 1.15rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .team-member .role {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            letter-spacing: 0.1em;
+        }
+
+        .team-image-full {
+            margin-top: 80px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            aspect-ratio: 21/9;
+        }
+
+        /* ===================== CONTACT ===================== */
+        .contact {
+            padding: 120px 0;
+            position: relative;
+        }
+
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 24px;
+            right: 24px;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 60px;
+        }
+
+        .contact-info {
+            order: 2;
+        }
+
+        .contact-info h2 {
+            margin-bottom: 2rem;
+        }
+
+        .contact-detail {
+            margin-bottom: 2.5rem;
+        }
+
+        .contact-detail .label {
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-detail a,
+        .contact-detail p {
+            font-family: 'Noto Serif Display', serif;
+            font-size: 1.15rem;
+            line-height: 1.6;
+        }
+
+        .contact-image {
+            order: 1;
+            aspect-ratio: 4/3;
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        /* ===================== FOOTER ===================== */
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid var(--border);
+            position: relative;
+            z-index: 1;
+        }
+
+        footer .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Noto Serif Display', serif;
+            font-size: 1rem;
+            letter-spacing: 0.1em;
+        }
+
+        footer p {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            letter-spacing: 0.05em;
+        }
+
+        /* ===================== RESPONSIVE ===================== */
+        @media (min-width: 768px) {
+            .container {
+                padding: 0 48px;
+            }
+
+            .nav-links {
+                display: flex;
+            }
+
+            .nav-toggle {
+                display: none;
+            }
+
+            .hero {
+                padding: 160px 0 140px;
+            }
+
+            .hero-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 80px;
+            }
+
+            .hero-text {
+                order: 1;
+            }
+
+            .hero-image {
+                order: 2;
+            }
+
+            .vertical-text {
+                display: block;
+            }
+
+            .philosophy-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 80px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .approach-step {
+                grid-template-columns: 1fr 1fr;
+                gap: 60px;
+            }
+
+            .approach-step:nth-child(even) .approach-step-image {
+                order: 2;
+            }
+
+            .team-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 80px;
+            }
+
+            .contact-info {
+                order: 1;
+            }
+
+            .contact-image {
+                order: 2;
+            }
+
+            footer .container {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+
+            .services::before,
+            .approach::before,
+            .team::before,
+            .contact::before {
+                left: 48px;
+                right: 48px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .container {
+                padding: 0 60px;
+            }
+
+            .hero {
+                padding: 180px 0 160px;
+            }
+
+            .hero-grid {
+                gap: 120px;
+            }
+
+            .philosophy {
+                padding: 160px 0;
+            }
+
+            .philosophy-grid {
+                gap: 120px;
+            }
+
+            .services {
+                padding: 160px 0;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .approach {
+                padding: 160px 0;
+            }
+
+            .team {
+                padding: 160px 0;
+            }
+
+            .contact {
+                padding: 160px 0;
+            }
+
+            .contact-grid {
+                gap: 120px;
+            }
+
+            .services::before,
+            .approach::before,
+            .team::before,
+            .contact::before {
+                left: 60px;
+                right: 60px;
+            }
+        }
+
+        /* Dot pattern for certain sections */
+        .dot-pattern {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background-image: radial-gradient(circle, rgba(45, 45, 45, 0.06) 1px, transparent 1px);
+            background-size: 12px 12px;
+            pointer-events: none;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <a href="#" class="nav-logo">Топлина</a>
+            <ul class="nav-links">
+                <li><a href="#philosophy">Философия</a></li>
+                <li><a href="#services">Услуги</a></li>
+                <li><a href="#approach">Подход</a></li>
+                <li><a href="#team">Екип</a></li>
+                <li><a href="#contact">Контакти</a></li>
+            </ul>
+            <button class="nav-toggle" aria-label="Меню">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <ul>
+            <li><a href="#philosophy">Философия</a></li>
+            <li><a href="#services">Услуги</a></li>
+            <li><a href="#approach">Подход</a></li>
+            <li><a href="#team">Екип</a></li>
+            <li><a href="#contact">Контакти</a></li>
+        </ul>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-text fade-in">
+                    <div class="section-label">Счетоводна къща</div>
+                    <h1>Грижа и <span class="accent">топлина</span> във всяка цифра</h1>
+                    <p>Ние вярваме, че зад всяко число стои човешка история. Нашият подход съчетава прецизност с разбиране, за да ви дадем спокойствие и увереност.</p>
+                    <a href="#contact" class="hero-cta">Свържете се с нас</a>
+                </div>
+                <div class="hero-image fade-in-right">
+                    <div class="hero-image-frame">
+                        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80" alt="Модерен офис на Топлина" loading="eager">
+                    </div>
+                    <span class="vertical-text">Топлина — от 2008 година</span>
+                </div>
+            </div>
+        </div>
+        <div class="dot-pattern" style="bottom: 60px; left: 5%; opacity: 0.5;"></div>
+    </section>
+
+    <!-- Philosophy -->
+    <section class="philosophy" id="philosophy">
+        <div class="container">
+            <div class="philosophy-grid">
+                <div class="philosophy-text fade-in-left">
+                    <div class="section-label">Философия</div>
+                    <h2>Вярваме в силата на вниманието</h2>
+                    <p class="lead">Счетоводството не е просто числа. Това е грижа за бъдещето на вашия бизнес, внимание към детайлите и топлина в отношенията.</p>
+                    <p>Всеки клиент за нас е партньор. Ние не предлагаме шаблонни решения — вслушваме се, разбираме и създаваме индивидуален подход, който работи именно за вас.</p>
+                    <div class="philosophy-quote">
+                        <p>„Истинската стойност на счетоводството е в спокойствието, което дава."</p>
+                    </div>
+                </div>
+                <div class="philosophy-image fade-in-right">
+                    <div class="philosophy-image-frame">
+                        <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&q=80" alt="Счетоводство с внимание към детайлите" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="dot-pattern" style="top: 120px; right: 3%; opacity: 0.4;"></div>
+    </section>
+
+    <!-- Services -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="services-header fade-in">
+                <div class="section-label">Какво предлагаме</div>
+                <h2>Услуги</h2>
+                <p>Пълен спектър от счетоводни и консултантски услуги, изпълнени с внимание и професионализъм.</p>
+            </div>
+
+            <div class="services-image-banner fade-only">
+                <img src="https://images.unsplash.com/photo-1497215842964-222b430dc094?w=800&q=80" alt="Минималистично работно пространство" loading="lazy">
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card fade-in" style="transition-delay: 0s;">
+                    <span class="service-number">01</span>
+                    <h3>Счетоводно обслужване</h3>
+                    <p>Пълно текущо счетоводно обслужване, съобразено с вашите нужди. Водене на счетоводна отчетност, изготвяне на финансови отчети и справки.</p>
+                </div>
+                <div class="service-card fade-in" style="transition-delay: 0.1s;">
+                    <span class="service-number">02</span>
+                    <h3>Данъчни консултации</h3>
+                    <p>Стратегическо данъчно планиране и консултации за оптимизиране на вашите задължения в пълно съответствие със законодателството.</p>
+                </div>
+                <div class="service-card fade-in" style="transition-delay: 0.2s;">
+                    <span class="service-number">03</span>
+                    <h3>Финансово планиране</h3>
+                    <p>Дългосрочно финансово планиране и анализ за устойчив растеж. Бюджетиране и прогнозиране на паричните потоци.</p>
+                </div>
+                <div class="service-card fade-in" style="transition-delay: 0.3s;">
+                    <span class="service-number">04</span>
+                    <h3>Одит и ревизии</h3>
+                    <p>Независим финансов одит и вътрешни ревизии за прозрачност и достоверност на вашата финансова информация.</p>
+                </div>
+                <div class="service-card fade-in" style="transition-delay: 0.4s;">
+                    <span class="service-number">05</span>
+                    <h3>ТРЗ</h3>
+                    <p>Пълно администриране на трудови и осигурителни отношения. Изготвяне на ведомости, договори и всички необходими документи.</p>
+                </div>
+                <div class="service-card fade-in" style="transition-delay: 0.5s;">
+                    <span class="service-number">06</span>
+                    <h3>Бизнес консултации</h3>
+                    <p>Стратегически консултации за развитие на бизнеса, оптимизация на процеси и подготовка за инвестиции.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Approach -->
+    <section class="approach" id="approach">
+        <div class="container">
+            <div class="approach-header fade-in">
+                <div class="section-label">Нашият подход</div>
+                <h2>Методичност с<br>човешко лице</h2>
+                <div class="divider divider--left divider--terracotta" style="margin-top: 1.5rem;"></div>
+                <p style="margin-top: 1.5rem;">Всяка стъпка в нашата работа е обмислена и изпълнена с грижа. Ние следваме ясен процес, но никога не забравяме, че работим с хора.</p>
+            </div>
+
+            <div class="approach-steps">
+                <div class="approach-step">
+                    <div class="approach-step-image fade-in-left">
+                        <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=800&q=80" alt="Вслушване и разбиране" loading="lazy">
+                    </div>
+                    <div class="approach-step-content fade-in-right">
+                        <div class="approach-step-number">01</div>
+                        <h3>Вслушване</h3>
+                        <p>Започваме с разговор. Искаме да разберем не само вашите цифри, но и вашите мечти, притеснения и цели. Всяка среща започва с чаша чай и откровен разговор.</p>
+                    </div>
+                </div>
+
+                <div class="approach-step">
+                    <div class="approach-step-image fade-in-left">
+                        <img src="https://images.unsplash.com/photo-1560472355-536de3962603?w=800&q=80" alt="Анализ и планиране" loading="lazy">
+                    </div>
+                    <div class="approach-step-content fade-in-right">
+                        <div class="approach-step-number">02</div>
+                        <h3>Анализ</h3>
+                        <p>Задълбочен анализ на вашата финансова ситуация. Търсим не само проблемите, но и скритите възможности за растеж и оптимизация.</p>
+                    </div>
+                </div>
+
+                <div class="approach-step">
+                    <div class="approach-step-image fade-in-left">
+                        <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&q=80" alt="Изпълнение с грижа" loading="lazy">
+                    </div>
+                    <div class="approach-step-content fade-in-right">
+                        <div class="approach-step-number">03</div>
+                        <h3>Изпълнение</h3>
+                        <p>Прецизно изпълнение на всяка задача с постоянна комуникация. Вие винаги знаете какво се случва и защо. Прозрачността е основа на нашата работа.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="dot-pattern" style="bottom: 80px; left: 2%; opacity: 0.4;"></div>
+    </section>
+
+    <!-- Team -->
+    <section class="team" id="team">
+        <div class="container">
+            <div class="team-header fade-in">
+                <div class="section-label">Нашият екип</div>
+                <h2>Хората зад числата</h2>
+                <p>Екип от опитни професионалисти, обединени от обща визия за счетоводството с човешко лице.</p>
+            </div>
+
+            <div class="team-grid">
+                <div class="team-member fade-in" style="transition-delay: 0s;">
+                    <div class="team-member-photo">
+                        <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=800&q=80" alt="Елена Димитрова" loading="lazy">
+                    </div>
+                    <h3>Елена Димитрова</h3>
+                    <p class="role">Управляващ партньор</p>
+                </div>
+                <div class="team-member fade-in" style="transition-delay: 0.15s;">
+                    <div class="team-member-photo">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80" alt="Георги Петров" loading="lazy">
+                    </div>
+                    <h3>Георги Петров</h3>
+                    <p class="role">Старши счетоводител</p>
+                </div>
+                <div class="team-member fade-in" style="transition-delay: 0.3s;">
+                    <div class="team-member-photo">
+                        <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=800&q=80" alt="Мария Иванова" loading="lazy">
+                    </div>
+                    <h3>Мария Иванова</h3>
+                    <p class="role">Данъчен консултант</p>
+                </div>
+            </div>
+
+            <div class="team-image-full fade-only">
+                <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=800&q=80" alt="Екипът на Топлина" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info fade-in-left">
+                    <div class="section-label">Свържете се</div>
+                    <h2>Нека поговорим</h2>
+                    <div class="divider divider--left divider--terracotta" style="margin-bottom: 2.5rem;"></div>
+
+                    <div class="contact-detail">
+                        <p class="label">Телефон</p>
+                        <a href="tel:+35928912345">+359 2 891 2345</a>
+                    </div>
+
+                    <div class="contact-detail">
+                        <p class="label">Имейл</p>
+                        <a href="mailto:hello@toplina.bg">hello@toplina.bg</a>
+                    </div>
+
+                    <div class="contact-detail">
+                        <p class="label">Адрес</p>
+                        <p>София, България</p>
+                    </div>
+
+                    <div class="contact-detail" style="margin-top: 3rem;">
+                        <p style="font-size: 0.9rem; color: var(--text-light); max-width: 400px;">Елате на чаша чай и нека обсъдим как можем да бъдем полезни за вашия бизнес. Първата консултация е безплатна.</p>
+                    </div>
+                </div>
+                <div class="contact-image fade-in-right">
+                    <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=800&q=80" alt="Уютен офис на Топлина" loading="lazy">
+                </div>
+            </div>
+        </div>
+        <div class="dot-pattern" style="top: 100px; right: 5%; opacity: 0.4;"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <span class="footer-logo">Топлина</span>
+            <p>&copy; 2026 Топлина. Всички права запазени.</p>
+        </div>
+    </footer>
+
+    <script>
+        // IntersectionObserver for scroll animations
+        (function() {
+            var animatedElements = document.querySelectorAll('.fade-in, .fade-in-left, .fade-in-right, .fade-only');
+
+            var observer = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.15,
+                rootMargin: '0px 0px -40px 0px'
+            });
+
+            animatedElements.forEach(function(el) {
+                observer.observe(el);
+            });
+        })();
+
+        // Nav scroll effect
+        (function() {
+            var nav = document.querySelector('nav');
+            var scrollThreshold = 60;
+
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > scrollThreshold) {
+                    nav.classList.add('scrolled');
+                } else {
+                    nav.classList.remove('scrolled');
+                }
+            }, { passive: true });
+        })();
+
+        // Mobile menu toggle
+        (function() {
+            var toggle = document.querySelector('.nav-toggle');
+            var menu = document.querySelector('.mobile-menu');
+            var links = menu.querySelectorAll('a');
+
+            toggle.addEventListener('click', function() {
+                toggle.classList.toggle('active');
+                menu.classList.toggle('open');
+                document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+            });
+
+            links.forEach(function(link) {
+                link.addEventListener('click', function() {
+                    toggle.classList.remove('active');
+                    menu.classList.remove('open');
+                    document.body.style.overflow = '';
+                });
+            });
+        })();
+    </script>
+
+</body>
+</html>
